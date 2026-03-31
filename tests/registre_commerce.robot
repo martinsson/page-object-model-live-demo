@@ -1,63 +1,48 @@
 *** Settings ***
-Library    Browser
+Library     Browser
+Resource    pages/commun.robot
+Resource    pages/page_essentiel.robot
+Resource    pages/page_donnees_libre_acces.robot
+Resource    pages/page_lexique.robot
+Test Teardown    Fermer Le Navigateur
 
 *** Test Cases ***
 Le logo du site renvoie vers la page d'accueil
-    New Browser    chromium    headless=true
-    New Page    https://www.ge.ch/consulter-registre-du-commerce-commander-documents
-    Get Attribute    css=header.fixed-top a#brand-logo[href="/"]    href    ==    /
-    Close Browser
+    Ouvrir La Page Essentiel Du Registre
+    Le Logo Devrait Renvoyer Vers La Page D'Accueil
 
 Le fil d'ariane affiche les 4 niveaux de navigation
-    New Browser    chromium    headless=true
-    New Page    https://www.ge.ch/consulter-registre-du-commerce-commander-documents
-    Get Element Count    css=nav[aria-label="breadcrumb"] ol.breadcrumb li.breadcrumb-item    ==    4
-    Close Browser
+    Ouvrir La Page Essentiel Du Registre
+    Le Fil D'Ariane Devrait Afficher Le Chemin Complet
 
 Le sommaire est organise en deux colonnes
-    New Browser    chromium    headless=true
-    New Page    https://www.ge.ch/consulter-registre-du-commerce-commander-documents
-    Get Element Count    css=div.book-summary-wrapper div.book-smummary ul.list-group.col-12.col-md-6    ==    2
-    Close Browser
+    Ouvrir La Page Essentiel Du Registre
+    Le Sommaire Devrait Presenter Deux Colonnes De Navigation
 
 Un bouton permet d'acceder au registre en ligne
-    New Browser    chromium    headless=true
-    New Page    https://www.ge.ch/consulter-registre-du-commerce-commander-documents
-    Get Element Count    css=a.btn.btn-secondary[href="https://app2.ge.ch/ecohrcinternet/"]    >=    1
-    Close Browser
+    Ouvrir La Page Essentiel Du Registre
+    Un Lien Devrait Permettre D'Acceder Au Registre En Ligne
 
 La page donnees en libre acces affiche le bon titre
-    New Browser    chromium    headless=true
-    New Page    https://www.ge.ch/consulter-registre-du-commerce-commander-documents/consulter-donnees-libre-acces
-    Get Text    css=h2.feuillet-title    contains    2. Consulter les données en libre accès
-    Close Browser
+    Ouvrir La Page Des Donnees En Libre Acces
+    Le Titre Devrait Indiquer La Consultation Des Donnees
 
 Un lien vers la consultation en ligne est disponible
-    New Browser    chromium    headless=true
-    New Page    https://www.ge.ch/consulter-registre-du-commerce-commander-documents/consulter-donnees-libre-acces
-    Get Element Count    css=.field--name-body a[href="https://app2.ge.ch/ecohrcinternet/"]    >=    1
-    Close Browser
+    Ouvrir La Page Des Donnees En Libre Acces
+    Un Lien Vers Le Registre En Ligne Devrait Etre Present
 
 La section voir aussi propose des demarches complementaires
-    New Browser    chromium    headless=true
-    New Page    https://www.ge.ch/consulter-registre-du-commerce-commander-documents/consulter-donnees-libre-acces
-    Get Text    css=.col-md-4 h3    contains    Voir aussi
-    Close Browser
+    Ouvrir La Page Des Donnees En Libre Acces
+    La Section Voir Aussi Devrait Etre Visible
 
 Le lexique classe les definitions par ordre alphabetique
-    New Browser    chromium    headless=true
-    New Page    https://www.ge.ch/consulter-registre-du-commerce-commander-documents/lexique-definitions
-    Get Element Count    css=.field--name-body h2    >=    10
-    Close Browser
+    Ouvrir La Page Du Lexique
+    Les Definitions Devraient Etre Classees Par Ordre Alphabetique
 
 Chaque terme du lexique peut etre consulte individuellement
-    New Browser    chromium    headless=true
-    New Page    https://www.ge.ch/consulter-registre-du-commerce-commander-documents/lexique-definitions
-    Get Element Count    css=div.edg-cke-collapsible-item p.edg-cke-collapsible-item-title a[data-toggle="collapse"]    >=    10
-    Close Browser
+    Ouvrir La Page Du Lexique
+    Les Termes Devraient Etre Consultables Individuellement
 
 Un formulaire de satisfaction est propose au citoyen
-    New Browser    chromium    headless=true
-    New Page    https://www.ge.ch/consulter-registre-du-commerce-commander-documents/lexique-definitions
-    Get Element Count    css=form.anonymous-feedback-front    ==    1
-    Close Browser
+    Ouvrir La Page Du Lexique
+    Un Formulaire De Satisfaction Devrait Etre Propose
