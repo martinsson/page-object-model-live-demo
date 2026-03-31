@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Robot Framework
+results/
+output.xml
+log.html
+report.html
+selenium-screenshot-*.png
+browser/screenshot/*.png
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+
+# Node (rfbrowser)
+node_modules/
+
+# nwave
+.nwave/
