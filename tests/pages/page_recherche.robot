@@ -16,7 +16,7 @@ Saisir Un Terme De Recherche
 
 Rechercher Une Entreprise Par Nom
     [Arguments]    ${nom}
-    Fill Text    css=input.search-bar.form-control[name="search-bar"]    ${nom}
+    Saisir Un Terme De Recherche    ${nom}
     Keyboard Key    press    Enter
     Wait For Elements State    css=mark.text-mark >> nth=0    visible    timeout=10s
 
